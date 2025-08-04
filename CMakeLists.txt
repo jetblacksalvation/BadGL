@@ -1,10 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
 if(DEFINED ENV{VCPKG_ROOT} )
-    message("VCPKG EXISTS")
+    message("$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake")
     set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
         CACHE STRING "")
 endif()
 project(BADGL_CMAKE)
-cmake_minimum_required(VERSION 3.16)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_BUILD_TYPE DEBUG)

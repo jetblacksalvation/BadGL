@@ -34,18 +34,21 @@ include(FindOpenGL)
 # target_link_libraries(BAD_GL_LIB PRIVATE GLEW::GLEW)
 
 # Find and link GLFW
-find_package(glfw3 CONFIG REQUIRED)
-target_link_libraries(BAD_GL_LIB  glfw)
+#find_package(glfw3 CONFIG REQUIRED)
+#target_link_libraries(BAD_GL_LIB  glfw)
 
-find_package(glm CONFIG REQUIRED)
-target_link_libraries(BAD_GL_LIB  glm::glm)
+#find_package(glm CONFIG REQUIRED)
+#target_link_libraries(BAD_GL_LIB  glm::glm)
 
-FetchContent_MakeAvailable(glad)
-target_link_libraries(BAD_GL_LIB glad_gl_core_43)
+#FetchContent_MakeAvailable(glad)
+#target_link_libraries(BAD_GL_LIB glad_gl_core_43)
 
 find_package(OpenGL REQUIRED)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(X11 REQUIRED)
+    find_package(glfw3 CONFIG REQUIRED)
+    target_link_libraries(BAD_GL_LIB  glfw)
+
 endif()
 
 #include_directories("../includes")

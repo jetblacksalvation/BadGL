@@ -1,11 +1,12 @@
 {
+  "name": "badgl",
+  "version": "0.1.0",
   "dependencies": [
-    "vcpkg-cmake",
-    "vcpkg-cmake-config",
-    "cxxopts",
-    "opengl",
     "glfw3",
     "glm",
-    "xsimd"
-  ]
+    "xsimd",
+    "cxxopts",
+    "opengl"
+  ],
+  "builtin-baseline": "f32fc13dbef629b611fab9103d25e8d6c6ab9f6d"
 }
