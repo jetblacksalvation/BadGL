@@ -7,7 +7,7 @@
 #include "glad/gl.h"
 #include <vector>
 #include <iostream>
-#include <cmath>
+#include <numbers>
 
 static GLuint compile_glsl_string(GLenum type, GLchar* const source)
 {
@@ -68,51 +68,37 @@ int main(void)
     glGenBuffers(1, &VBO);
 
     glBindVertexArray(VAO);
+    ScreenDimensions dim = window.getDimensions();
+    std::cout << "Screen Dimensions :" << dim.width << "," << dim.height << std::endl;
 
-    float shape_edges = 68.0f;
+    float shape_edges = 6;
     // set this to be the number of vertices for the shape.
     
-    float step = (2*M_PI)/shape_edges;
+    float step = (2*std::numbers::pi)/shape_edges;
     std::vector<float> vertices;
 
     std::stack<std::vector<float>> last_verts({{0,0,0}});
-
-    for(float x =0; x< shape_edges; x++)
+    float screendif = float(dim.height) / float(dim.width);
+    for(float x =0; x< shape_edges+1; x++)
     {
         std::vector<float> new_vertices = 
         {
             0.0f,0.0f,0.0f,
-            std::cosf(step *x),std::sinf(step*x),0,
+            std::cosf(step *x)* screendif,std::sinf(step*x),0,
             
         };
         new_vertices.insert(new_vertices.begin(), last_verts.top().begin(),last_verts.top().end());
 
         last_verts.pop();
-        last_verts.push({std::cosf(step *x),std::sinf(step*x),0,});
+        last_verts.push({std::cosf(step *x)* screendif,std::sinf(step*x),0,});
         vertices.insert(vertices.begin(), new_vertices.begin(),new_vertices.end());
 
     }
     std::vector<float> new_vertices ;
 
-    new_vertices.insert(new_vertices.begin(), last_verts.top().begin(),last_verts.top().end());
-    new_vertices.push_back(0);
-    new_vertices.push_back(0);
-    new_vertices.push_back(0);
-    new_vertices.push_back(1);
-    new_vertices.push_back(0);
-    new_vertices.push_back(0);
+
     vertices.insert(vertices.begin(), new_vertices.begin(),new_vertices.end());
     //create and bind verts and attributes
-    // std::vector<float> vertices = {
-    //     // Center point
-
-    //     // Outer square corners (counter-clockwise)
-    //     0.5f,  0.5f, 0.0f, // top-right
-    //     -0.5f,  0.5f, 0.0f, // top-left
-    //     -0.5f, -0.5f, 0.0f, // bottom-left
-    //     //0.5f, -0.5f, 0.0f, // bottom-right
-    //     // Close the loop by repeating the first outer corner
-    // };
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, vertices.size()*sizeof(float), vertices.data(), GL_STATIC_DRAW);
@@ -125,10 +111,8 @@ int main(void)
 
     glBindVertexArray(VAO);
 
-
     while(window.isOpen())
     {
-        ScreenDimensions dim = window.getDimensions();
         //glViewport(0, 0, dim.width, dim.height);  // <<— Important!
         window.scaleUp();
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
