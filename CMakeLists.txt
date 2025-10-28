@@ -50,6 +50,16 @@ FetchContent_MakeAvailable(glad)
 glad_add_library(glad_gl_core_43 STATIC REPRODUCABLE LOADER API gl:core=4.3)
 target_link_libraries(BAD_GL_LIB glad_gl_core_43)
 
+find_package(slang CONFIG REQUIRED)
+target_link_libraries(BAD_GL_LIB  slang::gfx slang::slang slang::slang-llvm slang::slang-glslang)
+
+find_package(Vulkan REQUIRED)
+target_link_libraries(BAD_GL_LIB  Vulkan::Vulkan)
+
+
+find_package(vk-bootstrap CONFIG REQUIRED)
+target_link_libraries(BAD_GL_LIB  vk-bootstrap::vk-bootstrap vk-bootstrap::vk-bootstrap-compiler-warnings)
+
 find_package(OpenGL REQUIRED)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(X11 REQUIRED)

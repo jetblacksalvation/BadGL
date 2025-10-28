@@ -13,7 +13,7 @@ set(CMAKE_BUILD_TYPE DEBUG)
 cmake_minimum_required(VERSION 3.16)
 
 
-add_executable(BADGL_DEMO "equilatral_shapes.cpp")
+add_executable(BADGL_DEMO "demo_main.cpp")
 
 target_link_libraries(BADGL_DEMO BAD_GL_LIB)
 include(FetchContent)

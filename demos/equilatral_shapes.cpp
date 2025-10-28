@@ -8,7 +8,7 @@
 #include <vector>
 #include <iostream>
 #include <numbers>
-
+#include <format>
 static GLuint compile_glsl_string(GLenum type, GLchar* const source)
 {
     GLuint shader;
@@ -31,35 +31,18 @@ static GLuint compile_glsl_string(GLenum type, GLchar* const source)
 int main(void)
 {
 
-    BadWindow window{};
-    ScreenDimensions dimensions = window.getMonitorDimensions();
-    //window.initialzeWindow(400,400, "Test");
-    window.initialzeWindow(dimensions.width,dimensions.height, "Test");
 
-    GLint vertexShader = compile_glsl_string(GL_VERTEX_SHADER,(char* )R"(
-    #version 330 core
-    layout (location = 0) in vec3 aPos;
-    varying highp vec3 color;
-    void main()
-    {
-        gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);
-        color = vec3(1,1,1);
-    }
-    )");
-    GLint fragShader = compile_glsl_string(GL_FRAGMENT_SHADER,(char*)R"(
-    #version 330 core
-    out vec4 FragColor;
-    varying lowp vec3 color;
-    void main()
-    {
-        FragColor = vec4(color, 1.0f); // Change to red for testing
-    }
-    )");
-    GLuint shaderProgram = glCreateProgram();
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragShader);
- 
-    glLinkProgram(shaderProgram);
+
+    BadGL::BadWindow window{};
+    BadGL::ScreenDimensions dimensions = window.getMonitorDimensions();
+    //window.initialzeWindow(400,400, "Test");
+    window.initializeWindow(dimensions.width,dimensions.height, "Test",1);
+    float screendif = float(dimensions.height) / float(dimensions.width);
+
+    BadGL::BadProgram program{ {R"(C:\Users\admin\source\repos\BadGL\demos\shaders\)",BadGL::BadShaderTypes::FragmentShader},
+        {R"(C:\Users\admin\source\repos\BadGL\demos\shaders\)",BadGL::BadShaderTypes::VertexShader}
+    };
+
 
     // Create VAO/VBO
     unsigned int VAO, VBO;
@@ -68,8 +51,7 @@ int main(void)
     glGenBuffers(1, &VBO);
 
     glBindVertexArray(VAO);
-    ScreenDimensions dim = window.getDimensions();
-    std::cout << "Screen Dimensions :" << dim.width << "," << dim.height << std::endl;
+    std::cout << "Screen Dimensions :" << dimensions.width << "," << dimensions.height << std::endl;
 
     float shape_edges = 6;
     // set this to be the number of vertices for the shape.
@@ -78,19 +60,18 @@ int main(void)
     std::vector<float> vertices;
 
     std::stack<std::vector<float>> last_verts({{0,0,0}});
-    float screendif = float(dim.height) / float(dim.width);
     for(float x =0; x< shape_edges+1; x++)
     {
         std::vector<float> new_vertices = 
         {
             0.0f,0.0f,0.0f,
-            std::cosf(step *x)* screendif,std::sinf(step*x),0,
+            std::cosf(step *x),std::sinf(step*x),0,
             
         };
         new_vertices.insert(new_vertices.begin(), last_verts.top().begin(),last_verts.top().end());
 
         last_verts.pop();
-        last_verts.push({std::cosf(step *x)* screendif,std::sinf(step*x),0,});
+        last_verts.push({std::cosf(step *x),std::sinf(step*x),0,});
         vertices.insert(vertices.begin(), new_vertices.begin(),new_vertices.end());
 
     }
@@ -110,17 +91,17 @@ int main(void)
 
 
     glBindVertexArray(VAO);
-
+    program.InitializeShaderHotReload();
     while(window.isOpen())
     {
         //glViewport(0, 0, dim.width, dim.height);  // <<— Important!
         window.scaleUp();
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-
+        program.HandleReload();
         // Use the shader program
         //glUseProgram(This->_shaderProgram);
                 // Use the shader program
-        glUseProgram(shaderProgram);
+        glUseProgram(program.shaderProgram);
 
         // Bind the VAO
         // Bind the VAO

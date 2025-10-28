@@ -6,7 +6,10 @@
     "glm",
     "xsimd",
     "cxxopts",
-    "opengl"
+    "opengl",
+    "vulkan",
+    "vk-bootstrap",
+    "shader-slang"
   ],
-  "builtin-baseline": "f32fc13dbef629b611fab9103d25e8d6c6ab9f6d"
+  "builtin-baseline": "30d7c1678dd97d3501ff5e7a786b014ded607860"
 }

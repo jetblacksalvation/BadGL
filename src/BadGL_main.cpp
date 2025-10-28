@@ -29,10 +29,10 @@ static GLuint compile_glsl_string(GLenum type, GLchar* const source)
 int main(void)
 {
 
-    BadWindow window{};
-    ScreenDimensions dimensions = window.getMonitorDimensions();
+    BadGL::BadWindow window{};
+    BadGL::ScreenDimensions dimensions = window.getMonitorDimensions();
     //window.initialzeWindow(400,400, "Test");
-    window.initialzeWindow(dimensions.width,dimensions.height, "Test");
+    window.initializeWindow(dimensions.width,dimensions.height, "Test");
     std::cout<<"Window Dimensions => "<<dimensions.width<<", "<<dimensions.height<<std::endl;
     GLint vertexShader = compile_glsl_string(GL_VERTEX_SHADER,(char* )R"(
     #version 330 core
@@ -76,7 +76,7 @@ int main(void)
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)0);
     glEnableVertexAttribArray(0);
 
-    while(window.isOpen())
+    while(window.isOpen()  )
     {
         glClearColor(0.5f,0.5f,0.5f,1.0f);
         glClear(GL_DEPTH_TEST|GL_COLOR_BUFFER_BIT);

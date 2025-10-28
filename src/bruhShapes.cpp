@@ -31,8 +31,8 @@ static GLuint compile_glsl_string(GLenum type, GLchar* const source)
 int main(void)
 {
 
-    BadWindow window{};
-    ScreenDimensions dimensions = window.getMonitorDimensions();
+    BadGL::BadWindow window{};
+    BadGL::ScreenDimensions dimensions = window.getMonitorDimensions();
     //window.initialzeWindow(400,400, "Test");
     window.initialzeWindow(dimensions.width,dimensions.height, "Test");
     std::cout<<"Window Dimensions => "<<dimensions.width<<", "<<dimensions.height<<std::endl;
@@ -74,7 +74,7 @@ int main(void)
 
     float step = (2*M_PI)/shape_edges;
     std::vector<float> vertices;
-    float scale = 2;
+    float scale = 1;
     std::stack<std::vector<float>> last_verts({{0,0,0}});
 
     for(int x =0; x< shape_edges+1; x++)
